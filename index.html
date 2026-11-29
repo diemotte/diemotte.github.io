@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="de" class="js intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Motte</title>
+<meta name="description" content="Die Motte – Zeitschrift für zeitgenössische Literatur">
+<link rel="icon" href="assets/favicon.png">
+<style>
+/* VOICE: ruhig, buchkünstlerisch, Inhalte wie auf der bisherigen Seite
+   IDEA: Buch statt Webseite – zentrierte Titelei, strenger Innenteil, Kolophon; Kontakt als Karteikarte
+   PICTURE: die freigestellte Ahornmotte, voll deckend; gelegentlicher Rundflug
+   COLOUR and TYPE: helles Grau mit kaum sichtbarer Papierstruktur; Montserrat (Ordnung), Merriweather (Lesetext), PT Sans nur für das „?“
+   LAYOUT: 12 Spalten, Achse A (Spalte 1) für Bild/Rubrik, Achse B (Spalte 7) für Lesetext, 8px-Grundmaß */
+@font-face{font-family:Montserrat;font-style:italic;font-weight:100;font-display:swap;src:url(fonts/montserrat-latin-100-italic.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/montserrat-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-style:italic;font-weight:300;font-display:swap;src:url(fonts/montserrat-latin-300-italic.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"PT Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/pt-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Merriweather;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/merriweather-latin-400-normal.woff2) format("woff2")}
+
+:root{color-scheme:light;--ink:#1d1f24;--grau:#575a61;--wein:#2b3a9c;--karmin:#7f1146;--haar:rgba(29,31,36,.18);
+  --s1:8px;--s2:16px;--s3:28px;--s4:56px;--s5:112px;--rand:clamp(20px,5vw,56px);--gap:24px;--mono:"Plex Mono",ui-monospace,Menlo,monospace}
+.fragen{--wein:var(--karmin)}
+.fragen .knopf{--wein:#2b3a9c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:#eeeeed url(assets/pappe.webp) repeat;background-size:512px;
+  color:var(--ink);font:400 16px/1.75 Merriweather,Georgia,serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wein);outline-offset:3px}
+
+/* Titelei */
+.kopf{text-align:center;padding:72px var(--rand) var(--s5)}
+.moth-flug{position:relative;width:min(720px,90vw);margin:0 auto;transform-origin:50% 50%}
+.moth-flug.fliegt{z-index:5;will-change:transform}
+.moth{position:relative;width:100%;aspect-ratio:1112/737;perspective:1600px;opacity:0;transition:opacity .8s;
+  filter:drop-shadow(0 16px 20px rgba(40,30,30,.16)) drop-shadow(0 2px 3px rgba(40,30,30,.12))}
+.moth.da{opacity:1}
+.moth img{position:absolute;inset:0;width:100%;height:100%}
+.moth .wl,.moth .wr{transform-origin:50.09% 48%;will-change:transform}
+.moth .body{z-index:2}
+.moth .wl{animation:ruheL 7s ease-in-out infinite}
+.moth .wr{animation:ruheR 7s ease-in-out infinite}
+.moth.flap .wl{animation:flapL 1.9s ease-in-out 1}
+.moth.flap .wr{animation:flapR 1.9s ease-in-out 1}
+.moth.fliegt .wl{animation:flugL .17s ease-in-out infinite alternate}
+.moth.fliegt .wr{animation:flugR .17s ease-in-out infinite alternate}
+.moth.landet .wl{animation:landL 1.1s cubic-bezier(.25,.7,.3,1) 1}
+.moth.landet .wr{animation:landR 1.1s cubic-bezier(.25,.7,.3,1) 1}
+@keyframes ruheL{50%{transform:rotateY(6deg)}}
+@keyframes ruheR{50%{transform:rotateY(-6deg)}}
+@keyframes flapL{0%{transform:rotateY(0)}22%{transform:rotateY(60deg)}40%{transform:rotateY(4deg)}62%{transform:rotateY(52deg)}82%{transform:rotateY(2deg)}100%{transform:rotateY(0)}}
+@keyframes flapR{0%{transform:rotateY(0)}22%{transform:rotateY(-60deg)}40%{transform:rotateY(-4deg)}62%{transform:rotateY(-52deg)}82%{transform:rotateY(-2deg)}100%{transform:rotateY(0)}}
+@keyframes flugL{from{transform:rotateY(8deg)}to{transform:rotateY(64deg)}}
+@keyframes flugR{from{transform:rotateY(-8deg)}to{transform:rotateY(-64deg)}}
+@keyframes landL{0%{transform:rotateY(48deg)}30%{transform:rotateY(6deg)}55%{transform:rotateY(34deg)}100%{transform:rotateY(0)}}
+@keyframes landR{0%{transform:rotateY(-48deg)}30%{transform:rotateY(-6deg)}55%{transform:rotateY(-34deg)}100%{transform:rotateY(0)}}
+.kopf .titel{margin-top:var(--s4)}
+.kopf h1{margin:0;font:500 clamp(26px,3.4vw,40px)/1 Montserrat,Arial,sans-serif;letter-spacing:.34em;padding-left:.34em;color:#2b2a28;
+  filter:url(#geritzt);text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(0,0,0,.18)}
+.kopf p{margin:var(--s2) 0 0;font:italic 300 15px/1.6 Montserrat,Arial,sans-serif;letter-spacing:.04em;color:var(--grau)}
+
+/* Innenteil: 12 Spalten */
+.inhalt{max-width:calc(1120px + 2*var(--rand));margin:0 auto;padding:0 var(--rand)}
+.abschnitt>h2{display:flex;align-items:center;gap:var(--s2);margin:0 0 var(--s4);
+  font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--wein)}
+.abschnitt>h2::after{content:"";flex:1;border-top:1px solid var(--haar)}
+.beitrag{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);align-items:start}
+.bild{grid-column:1/6;position:relative;isolation:isolate;max-width:440px}
+.bild img{width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s}
+.bild .foto{filter:drop-shadow(0 2px 3px rgba(40,30,30,.10))}
+.bild .schein{position:absolute;inset:6%;z-index:-1;filter:blur(46px) saturate(1.7);opacity:.42;transform:scale(.92);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.bild:hover .schein,.bild:active .schein{opacity:.85;transform:scale(1.14)}
+.bild:hover .foto,.bild:active .foto{transform:translateY(-8px) scale(1.04) rotate(-1.2deg);filter:drop-shadow(0 18px 22px rgba(40,30,30,.16)) drop-shadow(0 3px 5px rgba(40,30,30,.10))}
+@media (prefers-reduced-motion:reduce){.bild img{transition:none}}
+.beitrag>.lese{grid-column:7/12;padding-top:var(--s3)}
+.beitrag h3{margin:0 0 var(--s3);font:400 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grau)}
+.beitrag h3 b{display:block;margin-top:var(--s2);text-transform:none;font:italic 100 clamp(34px,4vw,48px)/1.05 Montserrat,Arial,sans-serif;letter-spacing:0;color:var(--ink)}
+.beitrag p,details .text p{margin:0 0 1em;hyphens:auto;max-width:34em}
+.beitrag p b,details .text b{font:600 .82em/1 Montserrat,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.beitrag p:last-child{font-style:italic}
+
+details{margin:var(--s5) 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--haar)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);
+  padding:var(--s3) 0;font:400 20px/1.3 Montserrat,Arial,sans-serif;letter-spacing:.02em;color:var(--wein)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 32px/1 Montserrat,Arial,sans-serif;color:var(--ink);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details .text{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:0 0 var(--s4)}
+details .text p{grid-column:7/13}
+
+/* Schluss: Karteikarte + Kolophon */
+.fragen{position:relative;width:min(600px,100%);aspect-ratio:148/105;margin:var(--s5) auto 0;padding:22px 36px 32px;
+  display:flex;flex-direction:column;text-align:left;background-color:#fafafa;
+  background-image:linear-gradient(var(--wein),var(--wein)),
+    repeating-linear-gradient(to bottom,transparent 0 27px,rgba(33,33,33,.09) 27px 28px);
+  background-size:100% 1px,100% calc(100% - 85px);background-position:0 84px,0 85px;background-repeat:no-repeat;
+  border:1px solid rgba(33,33,33,.10);box-shadow:0 1px 1px rgba(0,0,0,.04),0 24px 40px -28px rgba(40,30,30,.35)}
+.fragen h2{margin:0;height:62px;display:flex;align-items:flex-end;font:italic 100 44px/1 Montserrat,Arial,sans-serif}
+.fragen h2 b{font:700 .9em/1 "PT Sans",Arial,sans-serif;color:var(--wein);margin-left:.04em}
+.fragen .mail{margin:51px 0 0;font:400 16px/28px Merriweather,Georgia,serif}
+.knopf{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 22px;
+  color:var(--wein);border:1px solid var(--wein);text-decoration:none;
+  font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;transition:box-shadow .2s}
+.knopf:hover{box-shadow:inset 0 0 0 3px #fafafa,inset 0 0 0 4px var(--wein)}
+.kopf h1{color:var(--ink)}
+
+footer{max-width:1040px;margin:var(--s4) auto 0;padding:0 var(--rand) var(--s4);text-align:center;
+  font:400 10.5px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--grau)}
+footer .zeile{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
+footer .sep{color:var(--wein);opacity:.5}
+footer .ig{color:var(--wein);display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--wein);margin:var(--s3) 12px 0;vertical-align:middle}
+footer .ig svg{width:16px;height:16px}
+footer .klein{display:inline-block;margin:var(--s3) 12px 0;vertical-align:middle;text-decoration:none;border-bottom:1px solid var(--haar)}
+
+@media (max-width:820px){
+  .bild{grid-column:1/7}
+  .beitrag>.lese{grid-column:7/13;padding-top:0}
+  details .text p{grid-column:4/13}
+}
+@media (max-width:600px){
+  :root{--s4:40px;--s5:72px;--rand:20px}
+  body{font-size:15.5px}
+  .kopf{padding-top:48px}
+  .moth-flug{width:94vw}
+  .kopf h1{letter-spacing:.26em;padding-left:.26em}
+  .beitrag,details .text{display:block}
+  .bild{width:78%;margin:0 0 var(--s3)}
+  summary{font-size:18px}
+  .fragen{aspect-ratio:auto;min-height:300px;padding:20px 22px 24px}
+  .fragen h2{font-size:38px}
+  .knopf{align-self:stretch;justify-content:center;margin-top:var(--s3)}
+  footer .zeile{flex-direction:column}
+  footer .sep{display:none}
+}
+/* weich aus der Unschärfe */
+.js .ein{opacity:0;filter:blur(10px);transform:translateY(14px);transition:opacity 1s,filter 1s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .ein.sichtbar{opacity:1;filter:none;transform:none}
+/* Auftakt „Zusammengeflogen“ (Umkehrung von „Aufgescheucht“): D I E M O T T E ruhen verstreut auf dem Blatt
+   und fliegen zum Titel zusammen; der Untertitel setzt sich nach; dann blendet der Rest ein. Der Grund bleibt immer derselbe. */
+#auftakt{display:none}
+#auftakt.laeuft{display:block;position:fixed;inset:0;z-index:60;overflow:hidden;cursor:default;
+  animation:auftakt-notaus 0s 7s forwards}            /* Notbremse, falls JS unterwegs stirbt */
+#auftakt .lt{position:absolute;display:block;overflow:visible;transform-origin:50% 50%;will-change:transform;
+  fill:#3c3a3e;filter:drop-shadow(-.5px -.5px 0 rgba(255,255,255,.7)) drop-shadow(.5px .5px 0 rgba(28,26,31,.25))}   /* wie der Titel */
+@keyframes auftakt-notaus{to{visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){#auftakt{display:none!important}}
+/* während des Auftakts: nur Inhalte sind verborgen, nie der Grund; Titel und Untertitel übernehmen nahtlos */
+html.auftakt .blatt{animation:none}
+html.auftakt .kopf .moth-flug{transition:opacity 1.2s cubic-bezier(.4,0,.2,1)}
+/* während Auftakt und Überblendung eigene Ebenen: die Motte (Filter) wird nicht bei jedem Überblendschritt neu gemalt */
+html.auftakt:not(.ruhig) .kopf .moth-flug,html.auftakt:not(.ruhig) footer,html.auftakt:not(.ruhig) .reiter{will-change:opacity}
+html.auftakt:not(.ruhig) .inhalt{will-change:opacity,transform}
+html.auftakt .reiter,html.auftakt footer{transition:opacity 1.1s cubic-bezier(.4,0,.2,1) .35s}
+html.auftakt .inhalt{transition:opacity 1.1s cubic-bezier(.4,0,.2,1) .3s,transform 1.3s cubic-bezier(.2,.7,.2,1) .3s}
+html.auftakt.intro .kopf .moth-flug,html.auftakt.intro .inhalt,html.auftakt.intro footer,html.auftakt.intro .reiter{opacity:0}
+html.auftakt.intro .inhalt{transform:translateY(14px)}
+html.auftakt.intro:not(.titel-da) .kopf .titel-svg{visibility:hidden}
+html.auftakt .kopf .titel p{transition:opacity 1s cubic-bezier(.4,0,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+html.auftakt.intro:not(.unter-da) .kopf .titel p{opacity:0;transform:translateY(5px)}
+html.sofort *{transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  .js .ein{opacity:1;filter:none;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  .moth{transition:none}
+  .moth .wl,.moth .wr,.moth.flap .wl,.moth.flap .wr,.moth.fliegt .wl,.moth.fliegt .wr,.moth.landet .wl,.moth.landet .wr{animation:none}
+}
+/* Ritz-Ebenen */
+.beitrag h3 b,.fragen h2,summary,.abschnitt>h2{filter:url(#ritz-mittel);text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(0,0,0,.10)}
+.beitrag p,details .text p,.fragen .mail,.beitrag h3,.knopf,footer .zeile,footer .klein{filter:url(#ritz-fein);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+@media (max-width:600px),(prefers-contrast:more){.beitrag p,details .text p,.fragen .mail{filter:none;text-shadow:none}}
+@media print{*{filter:none!important;text-shadow:none!important}}
+/* ==========================================================================
+   DIE MOTTE – Schriftsystem, Fassung 2
+   (abgeleitet aus burg-halle.de · friederike-von-hellermann.com · olafureliasson.net)
+   Prinzip: eine Lesegröße, Hierarchie über Raum, Lage und Etikett statt über Größe;
+   linksbündiger Flattersatz ohne Trennung; leicht gesperrte kleine Grade;
+   Links unterstrichen; Etiketten als winzige gesperrte Mono-Versalien.
+   Familien: Schibsted Grotesk 400/400i/500 · IBM Plex Mono 500 · Motte Display (nur Titel)
+   ========================================================================== */
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/schibsted-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Motte Display";font-style:normal;font-weight:500;font-display:block;src:url(fonts/motte-display.woff2) format("woff2")}
+
+:root{
+  --grotesk:"Schibsted Grotesk",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Plex Mono",ui-monospace,Menlo,monospace;
+  --display:"Motte Display","Schibsted Grotesk",Arial,sans-serif;
+  --lese:14px;            /* die eine Lesegröße */
+  --zeile:1.72;           /* luftig wie Eliasson, ruhig wie ein Satzspiegel */
+  --sperr:.018em;         /* kleine Grade leicht öffnen */
+  --etikett:500 9px/1.5 var(--mono);
+  --etikett-sperr:.13em;
+  --titel:clamp(20px,2.2vw,28px);   /* Kegel des Titels DIE MOTTE */
+}
+
+/* ---- Grundtext ------------------------------------------------------- */
+body{font:400 var(--lese)/var(--zeile) var(--grotesk);letter-spacing:var(--sperr);
+  font-kerning:normal;font-variant-ligatures:common-ligatures;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+p{text-wrap:pretty;hyphens:manual;-webkit-hyphens:manual}           /* Flattersatz, keine Trennung */
+a{text-decoration-thickness:1px;text-underline-offset:.28em}
+
+.kopf h1,.beitrag h3 b,.fragen h2,summary,.abschnitt>h2,
+.beitrag p,details .text p,.fragen .mail,.beitrag h3,.knopf,footer .zeile,footer .klein{filter:none;text-shadow:none}
+
+/* ---- Titelei (zentriert, klein, viel Raum) --------------------------- */
+.kopf .titel{margin-top:var(--s4)}
+.kopf h1{margin:0;font-size:var(--titel);line-height:1;color:var(--ink);letter-spacing:0;padding:0}
+.kopf h1 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.titel-svg{display:block;margin:0 auto;height:calc(var(--titel) * 1710 / 2048);width:auto;max-width:100%;
+  overflow:visible;fill:currentColor}
+.titel-svg .bu,.titel-svg .fl{transform-box:fill-box;transform-origin:50% 100%}
+.titel-svg .o{transform-origin:50% 50%}
+.titel-svg .fl.l{transform-origin:100% 55%}
+.titel-svg .fl.r{transform-origin:0% 55%}
+.kopf p{margin:18px 0 0;font:400 var(--lese)/1.4 var(--grotesk);letter-spacing:.04em;color:var(--grau)}
+
+/* ---- Rubrik ---------------------------------------------------------- */
+.abschnitt>h2{margin:0 0 var(--s4);gap:14px;
+  font:var(--etikett);letter-spacing:var(--etikett-sperr);text-transform:uppercase;color:var(--akzent)}
+
+/* ---- Beitrag --------------------------------------------------------- */
+.beitrag h3{margin:0 0 calc(var(--zeile) * 1em * 1.4);
+  font:var(--etikett);letter-spacing:var(--etikett-sperr);text-transform:uppercase;color:var(--grau)}
+.beitrag h3 b{display:block;margin-top:10px;
+  font:400 18px/1.3 var(--grotesk);letter-spacing:.01em;text-transform:none;color:var(--ink)}
+.beitrag p,details .text p{margin:0 0 .85em;max-width:31em;hyphens:manual;-webkit-hyphens:manual}
+.beitrag p b,details .text b{white-space:nowrap;font-family:var(--grotesk);font-weight:500;font-size:1em;
+  letter-spacing:var(--sperr);text-transform:none}
+.beitrag p:last-child{font-style:italic;margin-top:1.7em}
+
+/* ---- Ausschreibung --------------------------------------------------- */
+details{margin:var(--s5) 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--haar)}
+summary{padding:22px 0;align-items:baseline;
+  font:400 var(--lese)/1.4 var(--grotesk);letter-spacing:.04em;color:var(--ink)}
+summary:hover,summary:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+summary::after{content:"+";font:500 13px/1 var(--mono);color:var(--grau)}
+summary:hover::after{color:var(--akzent)}
+details .text{padding:8px 0 var(--s4)}
+details .text p b{display:block;margin-top:1.2em;
+  font:var(--etikett);letter-spacing:var(--etikett-sperr);text-transform:uppercase;color:var(--grau)}
+
+/* ---- Schluss: typografisch, auf denselben Achsen ---------------------- */
+.fragen{width:auto;max-width:none;aspect-ratio:auto;margin:var(--s5) 0 0;padding:22px 0 0;
+  background:none;border:0;border-top:1px solid var(--ink);box-shadow:none;
+  display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);row-gap:6px;align-items:baseline}
+.fragen h2{grid-column:1/7;grid-row:1;height:auto;display:block;margin:0;
+  font:var(--etikett);letter-spacing:var(--etikett-sperr);text-transform:uppercase;color:var(--grau)}
+.fragen h2 b{font:inherit;margin:0;color:var(--akzent)}
+.fragen .mail{grid-column:7/13;margin:0;font:400 18px/1.3 var(--grotesk);letter-spacing:.01em;color:var(--ink)}
+.knopf{grid-column:7/13;justify-self:start;align-self:start;margin:0;min-height:44px;padding:0;
+  border:0;display:inline-flex;align-items:center;color:var(--akzent);text-decoration:underline;
+  text-decoration-thickness:1px;text-underline-offset:.5em;
+  font:var(--etikett);letter-spacing:var(--etikett-sperr);text-transform:uppercase}
+.knopf:hover{box-shadow:none;text-decoration-thickness:2px}
+
+/* ---- Fußzeile -------------------------------------------------------- */
+footer{margin-top:var(--s5);padding-bottom:var(--s4);
+  font:var(--etikett);letter-spacing:var(--etikett-sperr);text-transform:uppercase;color:var(--grau)}
+footer .zeile{gap:0 14px}
+footer .sep{color:var(--grau);opacity:.45}
+footer .klein{border-bottom:0;text-decoration:underline;text-decoration-color:var(--haar)}
+footer .klein:hover{text-decoration-color:currentColor}
+
+/* ---- Mobil ----------------------------------------------------------- */
+@media (max-width:600px){
+  :root{--lese:15px;--zeile:1.62;--titel:20px}
+  .beitrag h3 b,.fragen .mail{font-size:17px}
+  .fragen{display:block}
+  .fragen h2{margin-bottom:10px}
+  .fragen .mail{overflow-wrap:anywhere}
+  .knopf{align-self:auto;margin-top:4px}
+}
+
+/* Farben: Variante A „Tinte & Fühler“ */
+:root{--grund:#eeeeed;--ink:#1c1a1f;--grau:#5a5260;--akzent:#8a1c2b;--akzent-hover:#5e1019;--linie:rgba(28,26,31,.16);--haar:var(--linie);--wein:var(--akzent);--karmin:var(--akzent)}
+.fragen,.fragen .knopf{--wein:var(--akzent)}
+summary{color:var(--ink)}
+a:hover{color:var(--akzent-hover)}
+::selection{background:var(--akzent);color:#fafafa}
+/* Flug v10: Bahn (Weg + Kopfrichtung) > Kipp (Rollen/Nicken, 3D) > .moth > zwei Seiten; Schatten auf der Bühne */
+.moth-bahn,.moth-kipp{position:relative;width:100%;transform-origin:50% 50%}
+.moth-bahn{perspective:1700px}
+.moth .seite{position:absolute;inset:0;perspective:1600px}
+.moth .unten{visibility:hidden;transform:scaleX(-1)}   /* Rückseite (austauschbar: moth-under-*.webp); durch die 180°-Rolle richtig herum gezeigt */
+#motte-buehne{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}
+#motte-buehne .moth-bahn{position:absolute}
+.moth-flug .schatten,#motte-buehne .schatten{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;pointer-events:none;
+  transform-origin:50% 50%}   /* Schatten als eigenes, vorab weichgezeichnetes Bild – kein CSS-Filter */
+.moth-flug.fliegt .moth-bahn,.moth-flug.fliegt .moth-kipp{will-change:transform}
+/* Fühler: eigene Ebenen, Drehpunkt am Kopfansatz; in Ruhe nur ein kaum sichtbares, langsames Tasten (≤ 0,6°) */
+.moth .fuehler{position:absolute;inset:0;z-index:3;overflow:hidden}   /* gedrehte Ebenen erzeugen keinen Überlauf */
+.moth .oben .fl{transform-origin:48.56% 20.22%}
+.moth .oben .fr{transform-origin:52.34% 20.35%}
+.moth .unten .fl{transform-origin:47.41% 20.64%}
+.moth .unten .fr{transform-origin:52.77% 20.64%}
+.moth .fl{animation:tastL 13s ease-in-out infinite}
+.moth .fr{animation:tastR 17s ease-in-out -6s infinite}
+@keyframes tastL{0%,100%{transform:rotate(0)}38%{transform:rotate(-.6deg)}70%{transform:rotate(.4deg)}}
+@keyframes tastR{0%,100%{transform:rotate(0)}45%{transform:rotate(.6deg)}78%{transform:rotate(-.3deg)}}
+@media (prefers-reduced-motion:reduce){.moth .fl,.moth .fr{animation:none}}
+/* Fellwehen (v9): vorberechnete Bildschleife (12 Bilder, nur die Fellränder; Wurzeln fix, Spitzen ≈ 1–3 px) über einer „Innen“-Ebene.
+   Die Innen-Ebene ist ein Canvas, das beim Laden EINMAL aus der Originalebene gezeichnet wird (Randstreifen per Canvas ausgespart);
+   umgeschaltet wird nur über opacity – keine SVG-/CSS-Filter, keine CSS-Masken. Ist etwas nicht bereit oder nicht prüfbar,
+   bleibt einfach die Originalebene sichtbar. Oberseite: in Ruhe (.fell-o); Unterseite: beim Sitzen mit der Herzseite (.fell-u). */
+.moth .fell-ebene{position:absolute;inset:0;opacity:0;display:none;pointer-events:none}   /* inaktiv: gar nicht im Layout/Compositing */
+.moth.fell-o-vor .oben .fell-ebene,.moth.fell-u-vor .unten .fell-ebene{display:block}
+.moth .fell-koerper{z-index:2}
+.moth .fell-fenster{position:absolute;overflow:hidden}
+.moth .fell-fenster img{inset:auto;left:0;top:0;width:1200%;max-width:none;max-height:none;height:100%;animation:fellLauf 2.6s steps(12) infinite paused}
+@keyframes fellLauf{to{-webkit-transform:translateX(-100%);transform:translateX(-100%)}}
+.moth.fell-o .oben .fell-ebene,.moth.fell-u .unten .fell-ebene{opacity:1;transition:opacity .7s}
+.moth.fell-o .oben .fell-fenster img,.moth.fell-u .unten .fell-fenster img{animation-play-state:running}
+.moth .oben [data-fell=o-wr] img,.moth .unten [data-fell=u-wr] img{animation-delay:-1.1s}
+.moth .oben [data-fell=o-body] img{animation-delay:-.6s;animation-duration:2.9s}
+.moth .unten [data-fell=u-wl] img{animation-delay:-.4s}
+.moth .unten [data-fell=u-body] img{animation-delay:-1.7s;animation-duration:2.9s}
+.moth canvas.innen{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none}
+.moth .beine canvas.innen{z-index:0}
+.moth.fell-o-m .oben canvas.innen,.moth.fell-u-m .unten canvas.innen{display:block}
+.moth.fell-o-m .oben .ersetzt,.moth.fell-u-m .unten .ersetzt{opacity:0}
+@media (prefers-reduced-motion:reduce){.moth .fell-fenster img{animation:none}}
+/* Beine der Unterseite: je Bein eine Ebene, Drehpunkt am Ansatz an der Brust (Bewegung per JS) */
+.moth .beine{position:absolute;inset:0;z-index:2;overflow:hidden}
+.moth .b1l{transform-origin:43.97% 30.49%}
+.moth .b1r{transform-origin:56.12% 30.49%}
+.moth .b2l{transform-origin:42.61% 36.11%}
+.moth .b2r{transform-origin:57.39% 36.65%}
+.moth .b3l{transform-origin:42.43% 47.05%}
+.moth .b3r{transform-origin:57.39% 47.05%}
+/* Klick/Tipp/Enter auf die sitzende Motte startet den Flug */
+.moth-flug[role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.moth-flug.fliegt{cursor:default}
+/* Ruhegröße der sitzenden Motte (91 %); Platz/Box und damit die Titelposition bleiben unverändert */
+.moth-flug{--ruhe:.91}
+.moth-flug .moth-bahn{transform:scale(var(--ruhe))}
+/* Herzen der Unterseite: eigene, leicht kräftigere Ebene (aus der Unterseiten-Grafik freigestellt), glüht beim Sitzen sanft auf */
+.moth .herz{opacity:0;pointer-events:none}
+/* Flug-Ende */
+
+/* ==========================================================================
+   Karton · Blatt · Karteireiter · Blindprägung (Fassung „gym“)
+   ========================================================================== */
+/* eine einheitliche helle Fläche über das ganze Fenster (auch Overscroll): der Grund liegt auf html, sonst nirgends */
+html{background:#eeeeed url(assets/pappe.webp) repeat;background-size:512px}
+body{padding:0;background:none}
+.blatt{position:relative;background:none;box-shadow:none;padding-top:.1px;padding-bottom:.1px}
+@keyframes blatt-ein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.blatt{animation:blatt-ein .7s cubic-bezier(.2,.7,.2,1) backwards}
+html.intro .blatt{animation-play-state:paused}          /* erst wenn der Auftakt den Karton freigibt */
+@media (prefers-reduced-motion:reduce){.blatt{animation:none}}
+@media (max-width:600px){
+  /* die ruhende Motte (94vw) mittig im schmaleren Blatt halten, statt rechts überzustehen – Größe unverändert */
+  .blatt .moth-flug{margin-left:calc(50% - 47vw);margin-right:0}}
+html{overflow-x:clip}
+
+/* schmal: dieselben Wege als kleine Mono-Zeile im Fuß (Datenschutz steht dort schon) */
+footer .reiter-zeile{display:flex;justify-content:center;gap:0 14px;margin-top:var(--s3)}
+footer .reiter-zeile a{text-decoration:underline;text-decoration-color:var(--haar)}
+footer .reiter-zeile a:hover{text-decoration-color:currentColor}
+
+/* Karteireiter am Rand (nur breit) – unter der Bühne der fliegenden Motte (z-index 40) */
+.reiter{display:none}
+@media (min-width:1100px){
+  .reiter{display:block}
+  .reiter a{position:fixed;z-index:30;writing-mode:vertical-rl;padding:14px 6px;
+    font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#5a5260;text-decoration:none;
+    background:#eeeeed;border:1px solid rgba(28,26,31,.25);
+    transition:transform .3s ease-out,color .3s ease-out}
+  .reiter a:hover,.reiter a:focus-visible{color:#8a1c2b}
+  .reiter a:focus-visible{outline:2px solid #8a1c2b;outline-offset:3px}
+  /* links: von unten nach oben lesbar; Kante 4 px über dem Blatt; zur Mitte zeigende Ecken rund */
+  /* Reiter ragen direkt aus dem Fensterrand: Randseite ohne Linie, 6 px stecken im Rand (beim Hover herausgezogen) */
+  .reiter .links{left:-6px;right:auto;top:120px;transform:rotate(180deg);border-right:0;padding-right:12px;
+    border-radius:3px 0 0 3px}              /* nach der Drehung liegen diese Ecken rechts, zur Mitte */
+  .reiter .links:hover,.reiter .links:focus-visible{transform:translateX(6px) rotate(180deg)}
+  .reiter .rechts{position:fixed;z-index:30;top:120px;left:auto;right:-6px;display:flex;flex-direction:column;gap:8px}
+  .reiter .rechts a{position:static;border-radius:3px 0 0 3px;border-right:0;padding-right:12px}
+  .reiter .rechts a:hover,.reiter .rechts a:focus-visible{transform:translateX(-6px)}
+  footer .reiter-zeile{display:none}
+}
+
+/* Blindprägung – nur der Titel DIE MOTTE: Licht oben links, Schatten unten rechts */
+.kopf h1 .titel-svg{color:#3c3a3e;                      /* #1c1a1f zu ca. 85 % auf dem Blatt */
+  filter:drop-shadow(-.5px -.5px 0 rgba(255,255,255,.7)) drop-shadow(.5px .5px 0 rgba(28,26,31,.25))}
+@media print{html,body{padding:0;background:none}.blatt{box-shadow:none;background:none}.reiter{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="geritzt" x="-2%" y="-10%" width="104%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="ritz-mittel" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".75" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="ritz-fein" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".35" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+<div id="auftakt" aria-hidden="true"></div>
+<script>
+/* Auftakt „Zusammengeflogen“ – die Umkehrung von „Aufgescheucht“: die Lettern ruhen verstreut auf dem Blatt
+   (Leserichtung Z, Mitte frei, Größe wie bisher clamp(26px,3,2vw,44px)) und fliegen dann mit leichtem Bogen
+   zusammen: vom ersten Bild an als leicht driftende Wolke auf sanft geschwungenen Bahnen (Ankünfte in Leserichtung, ~1,5–2,0 s);
+   die beiden T drehen sich danach einmal um ihre Achse; der Untertitel blendet als Ganzes ein, danach überlappend die Seite. Einmal pro Sitzung;
+   Klick, Taste, Rad, Wischen oder Scrollen überspringt (sofort Endzustand). Die Lettern sind Kopien der
+   Titel-Pfade (Motte Display) und von Anfang an sichtbar – kein Ein- oder Ausblenden; am Ende übernimmt das echte SVG. */
+{
+  const auf=document.getElementById('auftakt'),html=document.documentElement;
+  let gesehen=false;try{gesehen=sessionStorage.getItem('auftakt')==='1'}catch(e){}
+  if(gesehen||matchMedia('(prefers-reduced-motion: reduce)').matches||!auf.animate){html.classList.remove('intro');auf.remove()}
+  else{
+    try{sessionStorage.setItem('auftakt','1')}catch(e){}
+    html.classList.add('auftakt');auf.classList.add('laeuft');
+    const t0=performance.now(),R=(a,b)=>a+Math.random()*(b-a),NS='http://www.w3.org/2000/svg';
+    let uhr=[],anims=[],aus=false,breite=0,lettern=[],frei=false;
+    const spaeter=(f,ms)=>uhr.push(setTimeout(f,ms));
+    const EV=['keydown','pointerdown','wheel','touchstart','scroll','resize'];
+    const ende=sofort=>{
+      if(aus)return;aus=true;uhr.forEach(clearTimeout);
+      EV.forEach(e=>removeEventListener(e,ueberspringen,true));
+      if(sofort){anims.forEach(a=>{try{a.cancel()}catch(e){}});auf.replaceChildren();html.classList.add('sofort')}
+      html.classList.add('titel-da','unter-da');freigeben();
+      if(sofort){void html.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>html.classList.remove('sofort')))}
+      /* nach dem Überspringen fängt die leere Ebene noch den Klick ab */
+      setTimeout(()=>auf.remove(),sofort?300:0);
+    };
+    /* Seite freigeben (Motte, Inhalt, Reiter blenden per CSS-Übergang ein); meldet das Auftaktende an den Flug */
+    const freigeben=()=>{if(frei)return;frei=true;
+      setTimeout(()=>html.classList.add('ruhig'),1900);   /* nach der Überblendung Ebenen wieder lösen */
+      if(html.classList.contains('intro')){html.classList.remove('intro');dispatchEvent(new Event('auftakt-ende'))}};
+    /* Resize nur, wenn sich die Breite ändert (Handy-Adressleiste ändert nur die Höhe) */
+    function ueberspringen(e){if(e&&e.type==='resize'&&(!breite||innerWidth===breite))return;ende(true)}
+    EV.forEach(e=>addEventListener(e,ueberspringen,{capture:true,passive:true}));
+    addEventListener('auftakt-ende',()=>{if(!frei){frei=true;ende(true)}},{once:true});   /* Sicherung hat übernommen */
+
+    /* 1) gleich nach dem Titel im Dokument: Lettern verstreut hinlegen (vor dem ersten Bild) */
+    window.motteAuftakt=()=>{
+      if(aus||lettern.length)return;
+      const svg=document.querySelector('.kopf .titel-svg');if(!svg)return ende(true);
+      const vw=innerWidth,fs=Math.max(26,Math.min(.032*vw,44)),u=fs/2048;   /* alte Größe; 2048 Einheiten je Geviert */
+      /* Plätze wie bisher (Mitte frei), aber von links nach rechts den Lettern in Leserichtung zugeordnet:
+         linke Lettern kommen von links, rechte von rechts – die Bahnen kreuzen sich kaum */
+      const zonen=[[.03,.12,.40,.54],[.08,.24,.12,.30],[.12,.30,.66,.84],[.40,.54,.84,.93],
+                   [.40,.58,.10,.24],[.62,.86,.70,.90],[.74,.90,.16,.34],[.88,.95,.40,.54]];
+      [...svg.querySelectorAll('.bu')].forEach((g,i)=>{
+        const b=g.getBBox(),pad=b.height*.1,x0=b.x-pad,y0=b.y-pad,w0=b.width+2*pad,h0=b.height+2*pad,w=w0*u,h=h0*u;
+        const s=document.createElementNS(NS,'svg');
+        s.setAttribute('class','lt');s.setAttribute('viewBox',`${x0} ${y0} ${w0} ${h0}`);s.setAttribute('shape-rendering','geometricPrecision');
+        const z=zonen[i],x=R(z[0],z[1]),y=R(z[2],z[3]);
+        Object.assign(s.style,{left:`clamp(${(w*.6).toFixed(1)}px,${(x*100).toFixed(2)}%,calc(100% - ${(w*.6).toFixed(1)}px))`,top:(y*100).toFixed(2)+'%',
+          width:w+'px',height:h+'px',margin:`${(-h/2).toFixed(1)}px 0 0 ${(-w/2).toFixed(1)}px`});
+        const c=g.cloneNode(true);c.removeAttribute('class');s.appendChild(c);auf.appendChild(s);
+        lettern.push({s,b:[x0,y0,w0,h0],u,fs,t:g.dataset.b==='T'});
+      });
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',los,{once:true});else los();
+    };
+
+    /* 2) Wolke, die sich von Anfang an zusammenzieht – ein vorab berechneter Zeitstrahl je Letter, nur transform (Compositor):
+          vom ersten Bild an wolkig driftend (eigene Perioden, kaum Drehung) und zugleich auf einer geschwungenen Bahn
+          (Bézier mit kleinem Bogen) zur Stelle im Titel; Ankünfte in Leserichtung (ca. 1,5–2,0 s), die Drift klingt beim Ankommen aus. */
+    const fliegen=()=>{
+      if(aus)return;
+      breite=innerWidth;
+      const svg=document.querySelector('.kopf .titel-svg'),ctm=svg.getScreenCTM(),sr=svg.getBoundingClientRect();
+      if(!ctm||sr.top<0||sr.bottom>innerHeight)return ende(true);   /* Titel nicht im Bild */
+      const TAU=2*Math.PI,glatt=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+      /* Sinus-ein/aus mit etwas längerem Auslauf: setzt sofort sichtbar ein, landet weich */
+      const zug=x=>x<=0?0:x>=1?1:.5-.5*Math.cos(Math.PI*Math.pow(x,.85));
+      const wipp=(t,D)=>{const a=D-950,z=D-120;if(t<=a||t>=z)return 0;const u=(t-a)/(z-a);   /* 0,83 s Fenster, endet 0,12 s vor der Landung */
+        return 3*Math.sin(TAU*2.6*u)*Math.exp(-2.4*u)*Math.sin(Math.PI*u)};
+      const ZUG=1700,STAFFEL=80,DT=1000/30;                     /* alle starten sofort · Ankünfte in Leserichtung, überlappend: ~1,5–2,0 s */
+      const reihe=lettern.map((_,i)=>i);   /* D zuerst … E zuletzt */
+      const fl=lettern.map(({s,b,u,fs,t:istT},i)=>{
+        const r=s.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        const tx=ctm.a*(b[0]+b[2]/2)+ctm.e,ty=ctm.d*(b[1]+b[3]/2)+ctm.f,se=ctm.a/u;
+        const dx=tx-cx,dy=ty-cy,L=Math.hypot(dx,dy)||1;
+        /* Drift: zwei langsame Sinus je Achse, eigene Phasen/Perioden; Amplitude nach Lettergröße */
+        const A=fs*R(.2,.34),ph=[R(0,TAU),R(0,TAU),R(0,TAU),R(0,TAU)],pe=[R(2200,3400),R(3000,4600),R(2500,3800),R(3300,5000)],dr=R(2,4)*(Math.random()<.5?-1:1),pr=R(0,TAU);
+        const drift=t=>[A*(.7*Math.sin(TAU*t/pe[0]+ph[0])+.3*Math.sin(TAU*t/pe[1]+ph[1])-.7*Math.sin(ph[0])-.3*Math.sin(ph[1])),
+                        A*.8*(.7*Math.sin(TAU*t/pe[2]+ph[2])+.3*Math.sin(TAU*t/pe[3]+ph[3])-.7*Math.sin(ph[2])-.3*Math.sin(ph[3])),
+                        dr*(Math.sin(TAU*t/5000+pr)-Math.sin(pr))];
+        /* Bahn: quadratische Bézier mit kleinem seitlichem Bogen (12–22 % der Strecke), alle im selben Drehsinn – ruhig, kreuzungsarm */
+        const bog=R(.12,.22),qx=dx*.5-dy/L*L*bog,qy=dy*.5+dx/L*L*bog;
+        const start=0,D=ZUG+reihe[i]*STAFFEL+R(-25,25),k=[];
+        for(let t=0;;t=Math.min(D,t+DT)){
+          const p=Math.max(0,(t-start)/(D-start)),e=zug(p),m=1-e,d=drift(t),f=1-glatt(p*1.2);
+          const x=2*m*e*qx+e*e*dx+d[0]*f,y=2*m*e*qy+e*e*dy+d[1]*f;
+          /* die T schlackern im Anflug kurz wie Fühler: gedämpftes Wippen (2–3 Schwingungen, ≤ 3°), 0,15 s vor der Landung exakt 0 */
+          const wb=istT?wipp(t,D):0;
+          k.push({offset:t/D,transform:`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotate(${(d[2]*f+wb).toFixed(3)}deg) scale(${(1+(se-1)*e).toFixed(4)})`});
+          if(t>=D)break;
+        }
+        k[k.length-1].offset=1;
+        if(istT){   /* dazu die Balken: zwei weiche Flügelschläge wie im Titel, ebenfalls vor der Landung beendet */
+          const a=R(3,4.5),l=s.querySelector('.fl.l'),rr=s.querySelector('.fl.r'),o={duration:600,delay:Math.max(0,D-850-R(0,100)),easing:'cubic-bezier(.45,0,.3,1)'};
+          const fk=v=>[0,a,a*.12,a*.62,0].map((w,j)=>({transform:`rotate(${(v*w).toFixed(2)}deg)`,offset:[0,.22,.45,.66,1][j]}));
+          for(const [el,v,orig] of [[l,1,'100% 55%'],[rr,-1,'0% 55%']])if(el){el.style.transformBox='fill-box';el.style.transformOrigin=orig;anims.push(el.animate(fk(v),o))}
+        }
+        return s.animate(k,{duration:D,easing:'linear',fill:'forwards'});
+      });
+      anims.push(...fl);
+      /* alle gelandet: echtes SVG übernimmt im selben Bild; Untertitel blendet als Ganzes ein (CSS), kurz danach die Seite */
+      Promise.all(fl.map(a=>a.finished)).then(()=>{if(aus)return;
+        html.classList.add('titel-da','unter-da');auf.querySelectorAll('.lt').forEach(s=>s.remove());
+        drehen(svg);
+        spaeter(()=>ende(false),450);
+      }).catch(()=>{});
+    };
+    const los=()=>{if(!aus)fliegen()};
+    /* 3) die beiden T im echten Titel drehen sich einmal um ihre senkrechte Achse (leicht versetzt), dann exakt still.
+          SVG-Kinder kennen keine echte 3D-Drehung: Ansicht als scaleX(cos θ) mit einem Hauch Schrägzug als Perspektive.
+          Die Blindprägung (drop-shadow auf dem ganzen SVG) folgt der Form und bleibt erhalten. */
+    const DREH=window.motteDreh||'klapp';   /* 'voll' = 360° am Stück · 'klapp' = 180° + kurzes Innehalten + 180° */
+    const drehen=svg=>{
+      const ts=[...svg.querySelectorAll('.bu.t')],ein=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+      const winkel=DREH==='voll'?(u=>360*ein(u)):(u=>u<.44?180*ein(u/.44):u<.56?180:180+180*ein((u-.56)/.44));
+      const dauer=DREH==='voll'?800:900,k=[];
+      for(let j=0;j<=48;j++){const u=j/48,th=winkel(u)*Math.PI/180;
+        k.push({offset:u,transform:`skewY(${(3*Math.sin(th)).toFixed(3)}deg) scaleX(${Math.cos(th).toFixed(4)})`});}
+      k[48].transform='skewY(0deg) scaleX(1)';
+      html.classList.add('dreht');   /* solange ruhen die übrigen Titelbewegungen */
+      ts.forEach((g,i)=>{g.style.transformOrigin='50% 50%';
+        const a=g.animate(k,{duration:dauer,delay:450+i*120,easing:'linear'});anims.push(a);
+        a.onfinish=a.oncancel=()=>{g.style.transformOrigin='';if(i===ts.length-1)html.classList.remove('dreht')}});
+    };
+  }
+}
+</script>
+
+<div class="blatt" id="anfang">
+<section class="kopf" aria-label="Die Motte">
+  <div class="moth-flug" id="moth-flug" role="button" tabindex="0" aria-label="Motte fliegen lassen">
+    <div class="moth-bahn" id="moth-bahn"><div class="moth-kipp" id="moth-kipp">
+      <div class="moth" id="moth" aria-hidden="true">
+        <div class="seite oben">
+          <img class="wl" src="assets/moth-wing-left.webp" alt="" width="1112" height="737" fetchpriority="high" decoding="async">
+          <div class="wl fell-ebene" data-fell="o-wl"><div class="fell-fenster" style="left:0.000%;top:0.136%;width:47.572%;height:98.507%"><img data-src="assets/fell/fell-o-wl.webp" alt="" decoding="async"></div></div>
+          <img class="wr" src="assets/moth-wing-right.webp" alt="" width="1112" height="737" fetchpriority="high" decoding="async">
+          <div class="wr fell-ebene" data-fell="o-wr"><div class="fell-fenster" style="left:55.935%;top:0.000%;width:44.065%;height:78.019%"><img data-src="assets/fell/fell-o-wr.webp" alt="" decoding="async"></div></div>
+          <img class="body" src="assets/moth-body-core.webp" alt="" width="1112" height="737" fetchpriority="high" decoding="async">
+          <div class="fell-koerper fell-ebene" data-fell="o-body"><div class="fell-fenster" style="left:42.086%;top:18.046%;width:17.086%;height:81.954%"><img data-src="assets/fell/fell-o-body.webp" alt="" decoding="async"></div></div>
+          <div class="fuehler"><img class="fl" src="assets/moth-antenna-left.webp" alt="" width="1112" height="737" decoding="async"><img class="fr" src="assets/moth-antenna-right.webp" alt="" width="1112" height="737" decoding="async"></div>
+        </div>
+        <div class="seite unten">
+          <img class="wl" data-src="assets/moth-under-wing-left.webp" alt="" width="1112" height="737" decoding="async">
+          <div class="wl fell-ebene" data-fell="u-wl"><div class="fell-fenster" style="left:0.360%;top:0.000%;width:47.032%;height:84.261%"><img data-src="assets/fell/fell-u-wl.webp" alt="" decoding="async"></div></div>
+          <img class="wr" data-src="assets/moth-under-wing-right.webp" alt="" width="1112" height="737" decoding="async">
+          <div class="wr fell-ebene" data-fell="u-wr"><div class="fell-fenster" style="left:50.899%;top:0.000%;width:49.101%;height:78.562%"><img data-src="assets/fell/fell-u-wr.webp" alt="" decoding="async"></div></div>
+          <img class="wl herz" data-src="assets/moth-under-heart-left.webp" alt="" width="1112" height="737" decoding="async">
+          <img class="wr herz" data-src="assets/moth-under-heart-right.webp" alt="" width="1112" height="737" decoding="async">
+          <img class="body" data-src="assets/moth-under-body.webp" alt="" width="1112" height="737" decoding="async">
+          <div class="beine"><img class="bein b1l" data-src="assets/moth-under-leg-b1l.webp" alt="" width="1112" height="737" decoding="async"><img class="bein b1r" data-src="assets/moth-under-leg-b1r.webp" alt="" width="1112" height="737" decoding="async"><img class="bein b2l" data-src="assets/moth-under-leg-b2l.webp" alt="" width="1112" height="737" decoding="async"><img class="bein b2r" data-src="assets/moth-under-leg-b2r.webp" alt="" width="1112" height="737" decoding="async"><img class="bein b3l" data-src="assets/moth-under-leg-b3l.webp" alt="" width="1112" height="737" decoding="async"><img class="bein b3r" data-src="assets/moth-under-leg-b3r.webp" alt="" width="1112" height="737" decoding="async"></div>
+          <div class="fell-koerper fell-ebene" data-fell="u-body"><div class="fell-fenster" style="left:41.277%;top:17.639%;width:17.086%;height:81.818%"><img data-src="assets/fell/fell-u-body.webp" alt="" decoding="async"></div></div>
+          <div class="fuehler"><img class="fl" data-src="assets/moth-under-antenna-left.webp" alt="" width="1112" height="737" decoding="async"><img class="fr" data-src="assets/moth-under-antenna-right.webp" alt="" width="1112" height="737" decoding="async"></div>
+        </div>
+      </div>
+    </div></div>
+    <img class="schatten" data-src="assets/moth-schatten.webp" alt="" width="1112" height="737" hidden>
+  </div>
+  <div class="titel">
+    <h1><span class="vh">Die Motte</span><svg class="titel-svg" viewBox="0 0 15776 1710" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision"><g class="bu" data-b="D"><path d="M158 1670 154 1559 156 1448 158 1338 160 1227 161 1116 160 1005V895V784V673V562L159 452L157 341L158 230L274 231L391 232H508L624 230Q879 230 1042.5 315.5Q1206 401 1284 561Q1362 721 1362 942Q1362 1187 1272 1349Q1182 1511 1014 1590.5Q846 1670 613 1670L499 1669L386 1668H272ZM373 1491H591Q1132 1491 1132 950Q1132 783 1077.5 661.5Q1023 540 906.5 474.5Q790 409 602 409H373L370 517L369 625L372 734L375 842L376 950L375 1058L374 1166L375 1275V1383Z"/></g><g class="bu" data-b="I"><path d="M2144.4 1670V1499H2338.4L2337.4 1389L2336.4 1279L2335.4 1170V1060L2337.4 950L2340.4 840L2342.4 730L2340.4 621L2339.4 511L2338.4 401H2144.4V230L2244.4 229L2345.4 227L2445.4 229L2545.4 234L2646.4 232L2746.4 230V401H2553.4L2554.4 511L2555.4 621L2556.4 730V840L2554.4 950L2551.4 1060L2549.4 1170L2551.4 1279L2552.4 1389L2553.4 1499H2746.4V1670L2646.4 1671L2545.4 1673L2445.4 1671L2345.4 1666L2244.4 1668Z"/></g><g class="bu" data-b="E"><path d="M3599.8 1670 3603.8 1559V1448L3601.8 1338L3599.8 1227V1116V1005V895L3598.8 784L3596.8 673L3595.8 562V452L3597.8 341L3599.8 230L3706.8 234L3814.8 232L3921.8 230H4029.8H4136.8L4244.8 227L4351.8 226L4459.8 227L4566.8 230V409L4459.8 405L4351.8 408L4244.8 409H4136.8L4029.8 413L3921.8 412L3814.8 409L3812.8 504L3814.8 600L3818.8 696L3814.8 791L3911.8 794L4007.8 791L4104.8 790L4200.8 787L4297.8 791V966L4200.8 963L4104.8 966L4007.8 967L3911.8 970L3814.8 966L3811.8 1071L3814.8 1176L3815.8 1281L3818.8 1386L3814.8 1491L3923.8 1495L4033.8 1492L4142.8 1491H4252.8L4361.8 1487L4471.8 1488L4580.8 1491V1670L4471.8 1666L4362.8 1668L4253.8 1670H4144.8H4035.8L3926.8 1673L3817.8 1674L3708.8 1673Z"/></g><g class="bu" data-b="M"><path d="M6248.8 1670 6250.8 1559 6258.8 1448 6266.8 1338 6275.8 1227 6282.8 1116 6287.8 1006 6293.8 895 6299.8 784 6306.8 673 6312.8 562 6317.8 452 6321.8 341 6328.8 230 6445.8 233 6563.8 232 6680.8 230 6721.8 333 6757.8 438 6792.8 542 6830.8 646 6869.8 750 6907.8 854 6945.8 958 6985.8 1061 7023.8 1164Q7037.8 1360 7051.8 1164L7086.8 1059L7127.8 957L7168.8 854L7206.8 750L7243.8 646L7282.8 542L7321.8 439L7357.8 334L7395.8 230L7512.8 233L7630.8 232L7747.8 230L7757.8 341L7762.8 451L7766.8 562L7769.8 673L7775.8 784L7781.8 895L7788.8 1005L7795.8 1116L7800.8 1227L7806.8 1338L7813.8 1449L7822.8 1559L7827.8 1670H7619.8L7609.8 1558L7605.8 1446L7602.8 1334L7598.8 1221L7591.8 1109L7584.8 997L7578.8 885L7573.8 773L7566.8 661L7558.8 549L7552.8 437Q7574.8 240 7536.8 434L7498.8 545L7453.8 654L7409.8 762L7368.8 871L7327.8 981L7285.8 1091L7244.8 1200L7204.8 1310L7163.8 1420H6914.8L6869.8 1312L6830.8 1201L6792.8 1091L6750.8 981L6707.8 872L6666.8 762L6625.8 653L6581.8 544L6539.8 434Q6500.8 240 6523.8 437L6521.8 549L6512.8 661L6503.8 773L6496.8 885L6490.8 997L6485.8 1109L6479.8 1222L6472.8 1334L6466.8 1446L6463.8 1558L6456.8 1670Z"/></g><g class="bu o" data-b="O"><path d="M9299.2 1695Q9097.2 1695 8950.2 1604.5Q8803.2 1514 8724.2 1346.5Q8645.2 1179 8645.2 950Q8645.2 720 8724.2 553.5Q8803.2 387 8950.2 296Q9097.2 205 9299.2 205Q9500.2 205 9647.2 296Q9794.2 387 9873.2 553.5Q9952.2 720 9952.2 950Q9952.2 1179 9873.2 1346.5Q9794.2 1514 9647.2 1604.5Q9500.2 1695 9299.2 1695ZM9445.2 1497Q9579.2 1461 9659.2 1368.5Q9739.2 1276 9758.2 1139Q9777.2 1002 9732.2 834Q9687.2 665 9601.7 556Q9516.2 447 9401.2 407Q9286.2 367 9152.2 403Q9018.2 439 8938.2 531.5Q8858.2 624 8839.2 760.5Q8820.2 897 8865.2 1066Q8910.2 1234 8995.7 1343.5Q9081.2 1453 9196.2 1492.5Q9311.2 1532 9445.2 1497Z"/></g><g class="bu t t0" data-b="T"><path d="M11214.6 1670H11429.6V409H11453.6V350H11191.6V409H11214.6Z"/><path class="fl l" d="M11351.6 230H11089.6L11051.6 229L10973.6 225L10895.6 215L10856.6 208L10818.6 200L10779.6 190L10740.6 179L10701.6 166V345L10740.6 358L10780.6 369L10819.6 379L10859.6 388L10898.6 394L10938.6 400L10977.6 404L11017.6 407L11056.6 408L11096.6 409H11214.6V430H11351.6V230Z"/><path class="fl r" d="M11293.6 430H11429.6V409H11548.6L11587.6 408L11627.6 407L11667.6 404L11706.6 400L11746.6 394L11786.6 387L11825.6 379L11865.6 369L11904.6 358L11944.6 345V166L11866.6 190L11827.6 200L11789.6 208L11750.6 215L11711.6 220L11672.6 224L11633.6 227L11594.6 229L11556.6 230H11293.6Z"/></g><g class="bu t t1" data-b="T"><path d="M13172 1670H13387V409H13411V350H13149V409H13172Z"/><path class="fl l" d="M13309 230H13047L13009 229L12931 225L12853 215L12814 208L12776 200L12737 190L12698 179L12659 166V345L12698 358L12738 369L12777 379L12817 388L12856 394L12896 400L12935 404L12975 407L13014 408L13054 409H13172V430H13309V230Z"/><path class="fl r" d="M13251 430H13387V409H13506L13545 408L13585 407L13625 404L13664 400L13704 394L13744 387L13783 379L13823 369L13862 358L13902 345V166L13824 190L13785 200L13747 208L13708 215L13669 220L13630 224L13591 227L13552 229L13514 230H13251Z"/></g><g class="bu" data-b="E"><path d="M14724.4 1670 14728.4 1559V1448L14726.4 1338L14724.4 1227V1116V1005V895L14723.4 784L14721.4 673L14720.4 562V452L14722.4 341L14724.4 230L14831.4 234L14939.4 232L15046.4 230H15154.4H15261.4L15369.4 227L15476.4 226L15584.4 227L15691.4 230V409L15584.4 405L15476.4 408L15369.4 409H15261.4L15154.4 413L15046.4 412L14939.4 409L14937.4 504L14939.4 600L14943.4 696L14939.4 791L15036.4 794L15132.4 791L15229.4 790L15325.4 787L15422.4 791V966L15325.4 963L15229.4 966L15132.4 967L15036.4 970L14939.4 966L14936.4 1071L14939.4 1176L14940.4 1281L14943.4 1386L14939.4 1491L15048.4 1495L15158.4 1492L15267.4 1491H15377.4L15486.4 1487L15596.4 1488L15705.4 1491V1670L15596.4 1666L15487.4 1668L15378.4 1670H15269.4H15160.4L15051.4 1673L14942.4 1674L14833.4 1673Z"/></g></svg></h1><script>window.motteAuftakt&&motteAuftakt()</script>
+    <p>Zeitschrift für zeitgenössische Literatur</p>
+  </div>
+</section>
+
+<main class="inhalt">
+  <section class="abschnitt">
+    <h2>Die Motte</h2>
+    <article class="beitrag ein">
+      <div class="bild"><img class="schein" src="assets/karton.webp" alt="" aria-hidden="true" width="730" height="823" loading="lazy"><img class="foto" src="assets/karton.webp" width="730" height="823" loading="lazy" alt="Archivkarton „die Motte № 1“ mit flauschigem Mottensticker, davor eine handbeschriftete Karteikarte"></div>
+      <div class="lese">
+        <h3>20. Juli 2026 – <b>Prototyp</b></h3>
+        <p>Etwa 200 Einsendungen haben <b>Die MOTTE</b> erreicht.</p>
+        <p>Nach sorgfältiger Auswahl befinden sich zwölf Texte in der Endauswahl.</p>
+        <p>Zugleich entstehen erste Prototypen: Für die Gestaltung wurden flauschige Stoffsticker angefertigt und auf Archivkartons verklebt.<br>
+        Der Künstler Jonas Mosbacher steuert seine wunderbare Sütterlin-Schrift bei.</p>
+        <p>Der Kokon ist gesponnen, im Inneren arbeitet es schon.</p>
+      </div>
+    </article>
+
+    <details class="ein">
+      <summary>Ausschreibung (abgeschlossen)</summary>
+      <div class="text">
+        <p>Eine kleine, feine Literaturzeitschrift. Mit viel Liebe zum Detail. Kein Kommerz, dafür eine buchkünstlerische Gestaltung in kleiner Auflage, eine mittelgroße Lesung an einem schönen Ort in Halle (Saale) oder Leipzig, so sich genügend Lesende finden – natürlich schöne Kontakte, die sich hieraus ergeben – und nicht zuletzt: Eine super spannende Bandbreite an wundervollen Texten verschiedener Thematiken, Stimmungen; egal, ob kurz, lang, Prosa, Lyrik, Drama. Liebevoll kuratiert.</p>
+        <p><b>Einsende-Bedingungen:</b></p>
+        <p>Es ist keine Zeichenzahl, kein Thema und keine Gattung vorgegeben. Krimis, Jugendstories und dergleichen Genres werden nicht ausgewählt. Schick etwas Mutiges, etwas Lautes, etwas Leises, etwas Persönliches, etwas Nahes.</p>
+        <p>Einsendeschluss ist der 30. März 2026 – Nachfrist: Anfang Mai !!!</p>
+        <p>Einsendungen an: motte.literatur@gmail.com</p>
+        <p>(Die Einsendung eines Textes berechtigt nicht zu seiner Veröffentlichung. Die Rechte am Text verbleiben logisch bei den Autor*innen. Jedoch können mit der Veröffentlichung einhergehende Nennungen von Autor*innen-Namen unter Umständen nicht rückwirkend gelöscht werden.)</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="fragen ein" aria-labelledby="fragen">
+    <h2 id="fragen">Fragen<b>?</b></h2>
+    <p class="mail">motte.literatur@gmail.com</p>
+    <a class="knopf" href="mailto:motte.literatur@gmail.com">E-Mail schreiben</a>
+  </section>
+</main>
+
+<footer class="ein">
+  <div class="zeile"><span>Die Motte – Literaturzeitschrift</span><span class="sep">|</span><span>motte.literatur@gmail.com</span><span class="sep">|</span><span>C. M. Engeländer</span></div>
+  <a class="ig" href="https://www.instagram.com/motte_literatur/" aria-label="Die Motte auf Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a class="klein" href="datenschutz.html">Datenschutz</a>
+  <div class="reiter-zeile"><a href="#anfang">№ 1 · 2026</a><a href="#fragen">Kontakt</a></div>
+</footer>
+</div>
+
+<nav class="reiter" aria-label="Karteireiter">
+  <a class="links" href="#anfang">№ 1 · 2026</a>
+  <div class="rechts"><a href="#fragen">Kontakt</a><a href="datenschutz.html">Datenschutz</a></div>
+</nav>
+<script>
+/* Sicherung: falls der Auftakt unterwegs stirbt, gibt der Karton das Blatt nach 6,5 s trotzdem frei */
+setTimeout(()=>{const h=document.documentElement;if(h.classList.contains('intro')){h.classList.remove('intro');dispatchEvent(new Event('auftakt-ende'))}},6500);
+</script>
+
+<script>
+{
+  const m=document.getElementById('moth');
+  const flug=document.getElementById('moth-flug');
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  const r=(a,b)=>a+Math.random()*(b-a);
+
+  /* weich aus der Unschärfe, wenn ein Abschnitt ins Bild kommt */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sichtbar');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.ein').forEach(el=>io.observe(el));
+
+  /* sanft einblenden, sobald alle drei Ebenen geladen sind */
+  Promise.all([...m.querySelectorAll('.oben img')].map(i=>i.decode().catch(()=>{}))).then(()=>m.classList.add('da'));
+
+  /* Flügelschlag (pausiert während des Flugs) */
+  let fliegt=false,t=0;
+  const plan=()=>{clearTimeout(t);t=setTimeout(flap,5000+Math.random()*7000)};
+  const flap=()=>{
+    clearTimeout(t);
+    if(still.matches||document.hidden||fliegt){plan();return}
+    m.classList.remove('flap');void m.offsetWidth;m.classList.add('flap');
+    t=setTimeout(()=>{m.classList.remove('flap');plan()},2000);
+  };
+  t=setTimeout(flap,1600);
+
+  /* Rundflug v10 „elegantes Gleiten“ (ca. 11,3 s): Abheben mit einem weichen Schlag – gleitend in einer Linkskurve nach links oben hinaus –
+     von unten groß und flach herein (Unterseite) – in EINER durchgehenden Bewegung zum Platz (Größe nur abnehmend), knapp über dem Platz
+     ankommen und mit einem weichen Abfang-Schlag die letzten Millimeter aufsetzen – ~4,4 s mit der Herzseite sitzen (sanftes Flügelatmen, wehendes Fell;
+     die Herzen glühen zweimal sanft auf, danach noch ~1,8 s ruhig) –
+     EIN weicher Dreher (0,8 s) auf die Oberseite; Seitenwechsel exakt bei Kante, ohne Doppelbild und ohne Nachschwingen.
+     Flügel fast ganz offen: nur eine langsame Welle (wenige Grad) + einzelne weiche, ausholende Schläge. Kein Flattern.
+     Ein durchgehender, vorab berechneter Zeitstrahl (60 Bilder/s) für alle Ebenen. Klick/Tipp/Enter auf die Motte startet den Flug. */
+  const bahn=document.getElementById('moth-bahn'),kipp=document.getElementById('moth-kipp');
+  const oben=m.querySelector('.oben'),unten=m.querySelector('.unten'),schatten=flug.querySelector('.schatten');
+  const FL={ol:oben.querySelector('.wl'),or:oben.querySelector('.wr'),ul:unten.querySelector('.wl'),ur:unten.querySelector('.wr')};
+  const HERZ=[unten.querySelector('.herz.wl'),unten.querySelector('.herz.wr')];
+  const FU=[...m.querySelectorAll('.fl')],FR=[...m.querySelectorAll('.fr')];
+  const BEINE=['b1l','b1r','b2l','b2r','b3l','b3r'].map(k=>m.querySelector('.bein.'+k));
+  let sichtbar=false,imBild=false,letzterScroll=0,ft=0,anims=[],zurueck=false,ladeP=null,lauf=null,startet=false,gelandetUm=0,vorgemerkt=0;
+  new IntersectionObserver(e=>{sichtbar=e[0].intersectionRatio>.98;imBild=e[0].isIntersecting;flaumPruefen()},{threshold:[0,.02,.98,1]}).observe(flug);
+  const planFlug=(a,b)=>{clearTimeout(ft);ft=setTimeout(starte,r(a,b))};
+  /* Unterseite + Schatten bald nach dem Laden nachladen (erster Flug schon nach 3–5 s) */
+  const ladeUnten=()=>ladeP||(ladeP=Promise.all([...unten.querySelectorAll('img'),schatten].map(i=>{if(!i.getAttribute('src'))i.src=i.dataset.src;return i.decode()}))
+    .then(()=>true,()=>{ladeP=null;return false}));
+  if(document.readyState==='complete')setTimeout(ladeUnten,300);else addEventListener('load',()=>setTimeout(ladeUnten,300));
+
+  const glatt=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+  const weich=x=>x<=0?0:x>=1?1:x*x*x*(x*(6*x-15)+10);
+  const klemm=(v,a)=>Math.max(-a,Math.min(a,v));
+  const winkel=d=>((d+540)%360)-180;
+  const TAU=2*Math.PI;
+  /* ein weicher, ausholender Flügelschlag: [Beginn ms, Dauer ms, Ausschlag °] */
+  const schlaege=(L,t)=>L.reduce((s,[a,d,w])=>{const u=(t-a)/d;return u>0&&u<1?s+w*Math.pow(Math.sin(Math.PI*u),2):s},0);
+
+  /* ---------- Zeitstrahl berechnen ---------- */
+  const T=10700,TA=2000,TJ=2080,TB=2160,TL1=5500,TL=6100,F0=9900,F1=T;   /* TL1: knapp über dem Platz, TL: aufgesetzt, F0–F1: Dreher */
+  const ruhe=()=>parseFloat(getComputedStyle(flug).getPropertyValue('--ruhe'))||1;   /* Ruhegröße der sitzenden Motte (CSS) */
+  const PR=1700;   /* Perspektive (px) */
+  const plane=(box,w0)=>{
+    const W=box.width,H=box.height,vw=document.documentElement.clientWidth,vh=innerHeight,klein=vw<600,R=ruhe();
+    const cx=box.left+W/2,cy=box.top+H/2;
+    const hub=Math.max(6,Math.min(W*.06,box.top*.6+H*.02));
+    /* Abflug: abheben, dann EINE gleichmäßig gekrümmte Linkskurve, hinaus über die Ecke links oben (gleitend, sanftes Auf und Ab) */
+    const sA=klein?.8:.88,ext=Math.max(W,H)*sA*.62+50;
+    /* v10: deutlicher, gleichmäßiger Linksbogen – die Flugrichtung dreht sich kontinuierlich um BOGEN° (v9: 40°) */
+    const BOGEN=64,START=-30;   /* Kurs (0° = nach oben, − = links): von −30° stetig bis −94°; die Drehung liegt vorn (im sichtbaren Teil) */
+    const BOG=(()=>{const P=[[0,0]];let x=0,y=0;const N=240;for(let k=1;k<=N;k++){const f=(-90+START-BOGEN*(1-Math.pow(1-(k-.5)/N,1.8)))*Math.PI/180;x+=Math.cos(f)/N;y+=Math.sin(f)/N;P.push([x,y])}return P})();
+    const hebX=cx,hebY=cy-hub,ZX=-ext;
+    const cB0=BOG[BOG.length-1],ZY=hebY+(ZX-hebX)*cB0[1]/cB0[0];   /* Endpunkt auf der Linie des Bogens: Kurs beginnt genau bei START */
+    const cB=BOG[BOG.length-1],kB=Math.hypot(ZX-hebX,ZY-hebY)/Math.hypot(cB[0],cB[1]);
+    const rB=Math.atan2(ZY-hebY,ZX-hebX)-Math.atan2(cB[1],cB[0]),cr=Math.cos(rB),sr=Math.sin(rB);
+    const pA=t=>{
+      const u=Math.min(1,Math.max(0,t/TA)),e=u*u*(1.6-.6*u);                 /* weich anfahren, dann gleiten */
+      const f=e*(BOG.length-1),i=Math.min(BOG.length-2,Math.floor(f)),q=f-i;
+      const bx=BOG[i][0]+(BOG[i+1][0]-BOG[i][0])*q,by=BOG[i][1]+(BOG[i+1][1]-BOG[i][1])*q;
+      const lift=glatt(0,380,t),wog=-W*.01*Math.sin(TAU*t/1500)*glatt(250,900,t)*(1-glatt(1200,1900,t));  /* Auf und Ab im Gleitpfad */
+      return [cx+kB*(cr*bx-sr*by),cy-hub*lift+kB*(sr*bx+cr*by)+wog,R*(1-(1-sA)*glatt(0,TA,t)),.45*lift+.6*e];
+    };
+    /* Rückkehr: von unten groß (nah) herein und in EINER durchgehenden Bewegung direkt auf den Ruheplatz.
+       Lage und Größe nähern sich monoton dem Ruhezustand (Größe nur abnehmend, endet exakt bei der Ruhegröße R). */
+    const S2=Math.min((klein?.85:.55)*vw/(.99*W),.78*vh/(.98*H))*(klein?2.32:2.2);   /* Startgröße (Desktop ≈ 2,4, Handy ≈ 2,1) */
+    const y0=vh+H*S2*.5+12,lg=Math.log,ex=Math.exp;
+    const fortschritt=t=>{const v=Math.min(1,Math.max(0,(t-TB)/(TL1-TB)));return 1-Math.pow(1-v,2)};   /* weich gebremst, keine Umkehr */
+    /* Aufsetzen: knapp über dem Platz (d px höher, 2,5 % größer) ankommen, dann sanft die letzten Millimeter absenken */
+    const d=Math.max(4,H*.02),Rd=R*1.025,auf=t=>weich((t-(TL1-200))/(TL-(TL1-200)));
+    const pB=t=>{
+      const u=fortschritt(t),a=auf(t);
+      return [cx,y0+(cy-d-y0)*u+d*a,ex(lg(S2)+(lg(Rd)-lg(S2))*u)*(1-(1-R/Rd)*a),2.6*(1-u)+.35*(1-a)*u];
+    };
+    /* Flügelschläge: Abheben (einer kräftig, einer leise), Aufstieg, Abfangen vor der rückseitigen Landung */
+    const SCHL=[[0,950,38],[1250,1000,18],[2350,1150,26],[TL1-450,900,18]];   /* letzter: weicher Abfang-Schlag beim Aufsetzen */
+    const zeiten=[];for(let t=0;t<=TA;t+=1000/60)zeiten.push([t,'A']);zeiten.push([TA,'A'],[TJ,'A'],[TJ,'B']);
+    for(let t=TB;t<T;t+=1000/60)zeiten.push([t,'B']);zeiten.push([T,'B']);
+    /* Beine: je Bein eigene, zufällige Phase/Frequenz/Amplitude (0,5–2°), mit „Ruhefenstern“ (Gate) */
+    const BP=BEINE.map((_,i)=>({a:r(.5,2),f1:r(.22,.45),f2:r(.5,.8),p1:r(0,TAU),p2:r(0,TAU),fg:r(.12,.26),pg:r(0,TAU),
+      st:(i<2?4.5:i<4?3.5:2.5)*r(.85,1),sv:i*120+r(0,80)}));
+    const w0l=w0?w0[0]:0,w0r=w0?w0[1]:0;
+    const S=[];let gier=0,vorher=null;
+    for(const [t,ph] of zeiten){
+      const P=ph==='A'?(t>TA?()=>pA(TA):pA):(t<TB?()=>pB(TB):pB);
+      const q=k=>P(Math.max(ph==='A'?0:TB,Math.min(ph==='A'?TA:T,t+k)));
+      const p0=q(0),pm=q(-6),pp=q(6);
+      const vx=(pp[0]-pm[0])/12,vy=(pp[1]-pm[1])/12,ax=(pp[0]-2*p0[0]+pm[0])/36,ay=(pp[1]-2*p0[1]+pm[1])/36;
+      const v=Math.hypot(vx,vy),ds=(pp[2]-pm[2])/12;
+      if(vorher&&vorher!==ph)gier=0;                         /* verdeckter Sprung (außerhalb des Bildes) */
+      vorher=ph;
+      const tang=Math.atan2(vx,-vy)*180/Math.PI;
+      gier+=winkel(tang-gier)*glatt(W*.00012,W*.0005,v)*.3;       /* Kopf folgt der Bahn-Tangente */
+      if(ph==='B')gier=klemm(gier,10);
+      const gierA=gier*(1-glatt(TL-900,TL,t));
+      const quer=v>1e-4?(vx*ay-vy*ax)/v:0;
+      const bank=13*Math.tanh(quer/(W*3e-6))*(ph==='A'?glatt(150,600,t):0);   /* dezente Schräglage */
+      const schraube=ph==='A'?0:180*(1-weich((t-F0)/(F1-F0)));   /* weich (ease-in-out), 0,8 s */   /* EIN Klapp um die Längsachse, wie ein Blatt */
+      const roll=schraube+bank;
+      /* Nicken nur im Abflug (flacher Einflug, keine Neigung) */
+      const nick=ph==='A'?-klemm(ds*9000,10):0,PP=PR,o=0;
+      /* Flügel: fast offen, langsame Welle (1,6 s / 1,9 s – leicht verwunden) + einzelne weiche Schläge */
+      const env=glatt(0,300,t)*(1-glatt(TL-300,TL+250,t)),sl=schlaege(SCHL,t),s_=t/1000;   /* nach der Landung ruhig */
+      /* sitzend (Herzseite): sanftes Atmen, wenige Grad, endet vor dem Dreher genau bei 0° (dort übernimmt das Ruhe-Atmen bei 0°) */
+      const sitz=glatt(TL-100,TL+400,t)*(1-glatt(F0-500,F0-60,t)),atm=sitz*2.6*Math.pow(Math.sin(Math.PI*(t-TL+100)/1700),2);
+      let wl=env*(2+3*(.5-.5*Math.cos(TAU*s_/1.6)))+sl+atm,wr=-(env*(2+3*(.5-.5*Math.cos(TAU*s_/1.9+.6)))+sl*.96+atm*.95);
+      const mis=1-glatt(0,450,t);wl+=(w0l-wl)*mis;wr+=(w0r-wr)*mis;   /* vom aktuellen Ruhe-/Schlagwinkel aus übernehmen */
+      /* Beine: kaum Bewegung, nicht synchron; vor der Landung dezent gestaffelt strecken */
+      const b=BP.map((o,i)=>{
+        if(ph!=='B')return 0;
+        const g=Math.pow(Math.max(0,Math.sin(TAU*o.fg*s_+o.pg)),2);
+        const ruhig=(1-glatt(TL-200,TL+300,t))*o.a*(.75*Math.sin(TAU*o.f1*s_+o.p1)+.25*Math.sin(TAU*o.f2*s_+o.p2))*g*glatt(TB,2600,t);
+        const streck=-o.st*glatt(TL-750+o.sv,TL-150+o.sv,t)*(1-glatt(TL+80,TL+650,t));   /* vor der Landung strecken, beim Verharren anlegen */
+        return (i%2?-1:1)*(ruhig+streck);
+      });
+      /* Herzen: zweimal sanft an- und abschwellend (je ~1,2 s), dann wieder normal – vor dem Dreher */
+      const gl=(a,d,w)=>{const u=(t-a)/d;return u>0&&u<1?w*Math.pow(Math.sin(Math.PI*u),2):0};
+      const herz=ph==='B'?gl(TL+300,1250,1)+gl(TL+1450,1250,.85):0;
+      /* Flugschatten (Silhouette der Oberseite) vor dem Aufsetzen weich ausblenden – kein Flügelschatten-Artefakt beim Landen/Sitzen */
+      const schF=ph==='B'?1-glatt(TL1-1100,TL1-300,t):1;
+      S.push({t,ph,x:p0[0],y:p0[1],s:p0[2],h:p0[3],gier:gierA,roll,nick,P:PP,o,wl,wr,b,herz,schF});
+    }
+    return {S,T,cx,cy,W,H,box,lb0:TL+150,lb1:F0-350};
+  };
+
+  /* Fühler (Feder, kaum Nachschwingen – wie v4), Seiten, Schatten aus den Abtastwerten ableiten */
+  const fertig=(L)=>{
+    const {S}=L;let fu=0,fuV=0,fr=0,frV=0,gV=0,rV=0;
+    S.forEach((p,k)=>{
+      const q=S[Math.max(k-1,0)],dt=Math.max(1,p.t-q.t);
+      if(p.ph===q.ph){gV=winkel(p.gier-q.gier)/dt;rV=(p.roll-q.roll)/dt}
+      const angelegt=p.lb!==undefined?p.lb:glatt(0,350,p.t)*(1-glatt(L.lb0||L.T-900,L.lb1||L.T-200,p.t));   /* Fühler vor dem Dreher wieder in Ruhe */
+      p.lb=angelegt;
+      const zug=p.ph==='A'?-klemm(gV*15,.7)-klemm(rV*8,.5):0;   /* nur im Abflug minimales Nachschwingen; Dreher/Landung ohne Feder-Anstoß */
+      const zl=.9*angelegt+zug,zr=-.9*angelegt+zug,h=dt/1000;
+      fuV+=(170*(zl-fu)-11*fuV)*h;fu+=fuV*h;frV+=(150*(zr-fr)-10*frV)*h;fr+=frV*h;
+      p.fu=fu;p.fr=fr;
+      const ab=((Math.abs(p.roll)%360)+360)%360,rr=ab>180?360-ab:ab;
+      p.oO=rr<90?1:0;p.oU=1-p.oO;
+      p.schO=.2*glatt(.05,.4,p.h)*(1-glatt(1.3,2.1,p.h))*(p.schF===undefined?1:p.schF);
+      p.schX=Math.max(.12,Math.abs(Math.cos(p.roll*Math.PI/180)));
+    });
+    if(S.length){const e=S[S.length-1];Object.assign(e,{herz:0,P:PR,o:0,wl:0,wr:0,fu:0,fr:0,gier:0,roll:0,nick:0,s:ruhe(),h:0,schO:0,b:[0,0,0,0,0,0]})}
+  };
+  const keyframes=(L,imFluss)=>{
+    const {S,T,cx,cy,W,H}=L,o=p=>Math.min(1,p.t/T);
+    const fB=[],fK=[],fWo=[],fWr=[],fFl=[],fFr=[],fO=[],fU=[],fS=[],fBe=BEINE.map(()=>[]);
+    for(const p of S){
+      const off=o(p);
+      fB.push({offset:off,perspective:`${(p.P||PR).toFixed(0)}px`,transform:`translate(${(p.x-cx).toFixed(1)}px,${(p.y-cy).toFixed(1)}px) rotate(${p.gier.toFixed(2)}deg) scale(${p.s.toFixed(4)})`});
+      fK.push({offset:off,transform:`rotateY(${p.roll.toFixed(2)}deg) translateY(${(p.o||0).toFixed(1)}px) rotateX(${p.nick.toFixed(2)}deg) translateY(${(-(p.o||0)).toFixed(1)}px)`});
+      fWo.push({offset:off,transform:`rotateY(${p.wl.toFixed(2)}deg)`});
+      fWr.push({offset:off,transform:`rotateY(${p.wr.toFixed(2)}deg)`});
+      fFl.push({offset:off,rotate:`${p.fu.toFixed(2)}deg`,scale:`1 ${(1-.03*p.lb).toFixed(3)}`});
+      fFr.push({offset:off,rotate:`${p.fr.toFixed(2)}deg`,scale:`1 ${(1-.03*p.lb).toFixed(3)}`});
+      p.b.forEach((w,i)=>fBe[i].push({offset:off,rotate:`${w.toFixed(2)}deg`}));
+      if(!imFluss)fS.push({offset:off,opacity:p.schO.toFixed(3),
+        transform:`translate(${(p.x-cx+p.h*.07*W).toFixed(1)}px,${(p.y-cy+p.h*.16*H).toFixed(1)}px) rotate(${p.gier.toFixed(2)}deg) scale(${(p.s*(1+p.h*.04)*p.schX).toFixed(4)},${(p.s*(1+p.h*.04)).toFixed(4)})`});
+    }
+    /* Seitenwechsel als harte Stufe GENAU beim Durchgang durch 90° (Zeit linear zwischen den Abtastwerten interpoliert):
+       zwei Keyframes mit gleichem Offset – nie beide Seiten zugleich sichtbar (kein Doppelbild der Fühler) */
+    const kante=r=>{const a=((Math.abs(r)%360)+360)%360;return a>180?360-a:a};
+    let vor=S[0];fO.push({offset:0,visibility:vor.oO?'visible':'hidden'});fU.push({offset:0,visibility:vor.oU?'visible':'hidden'});
+    for(const p of S){
+      if(p.oO!==vor.oO){
+        const r1=kante(vor.roll),r2=kante(p.roll),f=r2!==r1?Math.min(1,Math.max(0,(90-r1)/(r2-r1))):1,tc=Math.min(1,(vor.t+(p.t-vor.t)*f)/T);
+        fO.push({offset:tc,visibility:vor.oO?'visible':'hidden'},{offset:tc,visibility:p.oO?'visible':'hidden'});
+        fU.push({offset:tc,visibility:vor.oU?'visible':'hidden'},{offset:tc,visibility:p.oU?'visible':'hidden'});
+      }
+      vor=p;
+    }
+    fO.push({offset:1,visibility:vor.oO?'visible':'hidden'});fU.push({offset:1,visibility:vor.oU?'visible':'hidden'});
+    const opt={duration:T,easing:'linear'},a=[bahn.animate(fB,opt),kipp.animate(fK,opt),oben.animate(fO,opt),unten.animate(fU,opt)];
+    a.push(FL.ol.animate(fWo,opt),FL.ul.animate(fWo,opt),FL.or.animate(fWr,opt),FL.ur.animate(fWr,opt));
+    unten.querySelectorAll('.fell-ebene.wl,.fell-ebene.wr,canvas.innen.wl,canvas.innen.wr').forEach(e=>a.push(e.animate(e.classList.contains('wl')?fWo:fWr,opt)));
+    /* Herz-Ebenen: dieselbe Flügeldrehung wie ihr Flügel + eigenes, sanftes Aufglühen (Deckkraft) */
+    if(HERZ[0]){const fH=S.map(p=>({offset:o(p),opacity:(p.herz||0).toFixed(3)}));
+      a.push(HERZ[0].animate(fWo,opt),HERZ[1].animate(fWr,opt),HERZ[0].animate(fH,opt),HERZ[1].animate(fH,opt))}
+    FU.forEach(e=>a.push(e.animate(fFl,opt)));BEINE.forEach((e,i)=>e&&a.push(e.animate(fBe[i],opt)));FR.forEach(e=>a.push(e.animate(fFr,opt)));
+    if(fS.length)a.push(schatten.animate(fS,opt));
+    return a;
+  };
+  /* aktueller Flügelwinkel (Ruhe-Atmen oder Flügelschlag), damit der Flug ohne Sprung beginnt */
+  const yWinkel=e=>{const tr=getComputedStyle(e).transform;if(!tr||tr==='none')return 0;
+    const v=tr.match(/matrix(3d)?\(([^)]+)\)/);if(!v||!v[1])return 0;const n=v[2].split(',').map(Number);return Math.atan2(-n[2],n[0])*180/Math.PI};
+
+  const starte=async test=>{
+    if(fliegt||startet)return;
+    const darf=()=>!still.matches&&!document.hidden&&sichtbar&&Date.now()-letzterScroll>1500&&Date.now()-gelandetUm>1500&&!m.classList.contains('flap');
+    if(!test&&!darf()){planFlug(2500,6000);return}
+    startet=true;const ok=await ladeUnten();startet=false;
+    if(!ok){planFlug(8000,12000);return}
+    if(fliegt||still.matches||(!test&&!darf())){if(!fliegt)planFlug(2500,6000);return}
+    const box=flug.getBoundingClientRect();
+    lauf=plane(box,[yWinkel(FL.ol),yWinkel(FL.or)]);fertig(lauf);
+    let buehne=document.getElementById('motte-buehne');
+    if(!buehne){buehne=document.createElement('div');buehne.id='motte-buehne';buehne.setAttribute('aria-hidden','true');document.body.appendChild(buehne)}
+    fliegt=true;clearTimeout(t);clearTimeout(ft);clearTimeout(vorgemerkt);vorgemerkt=0;
+    m.classList.remove('flap','landet','fliegt');
+    flug.style.height=box.height+'px';flug.classList.add('fliegt');
+    for(const e of [bahn,schatten])Object.assign(e.style,{left:box.left+'px',top:box.top+'px',width:box.width+'px'});
+    schatten.hidden=false;buehne.append(schatten,bahn);
+    anims=keyframes(lauf,false);
+    anims[0].onfinish=gelandet;flaumPruefen();
+  };
+
+  const heim=()=>{
+    if(bahn.parentNode!==flug)flug.append(bahn);
+    if(schatten.parentNode!==flug)flug.append(schatten);
+    schatten.hidden=true;
+    for(const e of [bahn,schatten])e.style.left=e.style.top=e.style.width='';
+  };
+  /* Endzustand: läuft nach jedem Flug, Abbruch und bei reduzierter Bewegung. Alle per Script gesetzten Animationen/Stile weg,
+     jede Ebene steht wieder im Ruhezustand (nur CSS-Ruheanimationen laufen weiter). */
+  const ruhezustand=()=>{
+    if(m.getAnimations)m.getAnimations({subtree:true}).forEach(a=>{
+      const css=(window.CSSAnimation&&a instanceof CSSAnimation)||(window.CSSTransition&&a instanceof CSSTransition);if(!css)a.cancel()});
+    [bahn,kipp,oben,unten,...m.querySelectorAll('img,canvas,.fell-ebene')].forEach(e=>['opacity','visibility','transform','rotate','scale'].forEach(p=>e.style.removeProperty(p)));
+    m.classList.remove('fell-u-vor','fell-u','fell-u-m','flap','landet','fliegt');fellU=fellUv=fellUm=false;
+  };
+  const gelandet=()=>{
+    anims.forEach(a=>{a.onfinish=null;a.cancel()});anims=[];lauf=null;ruhezustand();
+    heim();fliegt=zurueck=false;gelandetUm=Date.now();
+    flug.classList.remove('fliegt');flug.style.height='';
+    /* Ruhe-Atmen der Flügel bei 0° neu beginnen lassen – kein Sprung */
+    m.querySelectorAll('.wl,.wr').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
+    flaumPruefen();plan();planFlug(25000,45000);
+  };
+  /* Abbruch (Scrollen): von der aktuellen Lage aus weich, mit Rolle zurück auf die Oberseite, auf den Platz – ohne Flattern. */
+  const mitScrollen=()=>{const nb=flug.getBoundingClientRect();for(const e of [bahn,schatten]){e.style.left=nb.left+'px';e.style.top=nb.top+'px'}};
+  const abbrechen=sofort=>{
+    if(!fliegt||zurueck)return;
+    const L=lauf,jetzt=anims[0]?anims[0].currentTime||0:0;
+    let i=0;if(L)while(i<L.S.length-1&&L.S[i+1].t<=jetzt)i++;
+    const p=L&&L.S[i];
+    anims.forEach(a=>{a.onfinish=null;a.cancel()});anims=[];
+    if(sofort||!p){gelandet();return}
+    zurueck=true;
+    mitScrollen();
+    const nb=flug.getBoundingClientRect(),cx=nb.left+nb.width/2,cy=nb.top+nb.height/2;
+    const D=1100,S=[],g0=winkel(p.gier);
+    for(let t=0;t<=D;t+=1000/60){
+      const u=weich(t/D),e=1-u,sl=schlaege([[100,900,16]],t);
+      S.push({t,ph:'Z',x:cx+(p.x-cx)*e,y:cy+(p.y-cy)*e,s:ruhe()+(p.s-ruhe())*e,h:p.h*e,gier:g0*e,roll:p.roll*e,nick:p.nick*e,P:PR+((p.P||PR)-PR)*e,o:(p.o||0)*e,
+        wl:p.wl*e+sl,wr:p.wr*e-sl,b:p.b.map(w=>w*e),lb:p.lb*e});
+    }
+    S.push({...S[S.length-1],t:D});
+    const Z={S,T:D,cx,cy,W:nb.width,H:nb.height,box:nb};fertig(Z);
+    anims=keyframes(Z,false);anims[0].onfinish=gelandet;
+  };
+  addEventListener('scroll',()=>{letzterScroll=Date.now();if(zurueck)mitScrollen();else if(fliegt)abbrechen()},{passive:true});
+  addEventListener('resize',()=>abbrechen(true));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)abbrechen(true);flaumPruefen()});
+  still.addEventListener('change',()=>{if(still.matches)abbrechen(true);flaumPruefen()});
+
+  /* Klick / Tipp / Enter / Leertaste: Flug starten (nicht während eines Flugs; frühestens 1,5 s nach der Landung – sonst vormerken).
+     Bei reduzierter Bewegung nur ein kurzes, sanftes Flügelöffnen. */
+  let zartA=null;
+  const zart=()=>{
+    if(zartA&&zartA.playState==='running')return;
+    const k=d=>[{transform:'rotateY(0deg)'},{transform:`rotateY(${d}deg)`,offset:.45},{transform:'rotateY(0deg)'}],o={duration:1600,easing:'ease-in-out'};
+    zartA=FL.ol.animate(k(14),o);FL.or.animate(k(-14),o);
+  };
+  let auftaktEnde=0;addEventListener('auftakt-ende',()=>{auftaktEnde=Date.now()});
+  const klick=()=>{
+    if(Date.now()-auftaktEnde<600)return;   /* dieser Klick hat nur den Auftakt übersprungen */
+    if(still.matches){zart();return}
+    if(fliegt||startet||vorgemerkt)return;
+    const warte=gelandetUm+1500-Date.now();
+    if(warte>0){vorgemerkt=setTimeout(()=>{vorgemerkt=0;klick()},warte+20);return}
+    starte(true);
+  };
+  flug.addEventListener('click',klick);
+  flug.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();if(!e.repeat)klick()}});
+
+  /* Fellwehen (v9): vorberechnete Bildschleifen der Fellränder (CSS steps, nur Transform → billig, Safari-sicher).
+     Darunter je Ebene eine Innen-Ebene (Canvas, einmalig gezeichnet: Original ohne Randstreifen), damit nichts doppelt erscheint.
+     Oberseite in Ruhe; Unterseite beim Sitzen mit der Herzseite. Erst wenn alles geladen, gezeichnet UND geprüft ist;
+     umgeschaltet wird nur per Klasse → opacity. Beim Abschalten ist sofort wieder das Original sichtbar. */
+  const FELL=[...m.querySelectorAll('.fell-ebene')],FELL_O=FELL.filter(e=>oben.contains(e)),FELL_U=FELL.filter(e=>unten.contains(e));
+  const INNEN=[[oben,'img.wl','o-wl',[200,300]],[oben,'img.wr','o-wr',[900,300]],[oben,'img.body','o-body',[556,420]],
+    [unten,'img.wl:not(.herz)','u-wl',[250,300]],[unten,'img.wr:not(.herz)','u-wr',[850,300]],[unten,'img.body','u-body',[556,420]],
+    ...['b1l','b1r','b2l','b2r','b3l','b3r'].map(k=>[unten,'img.bein.'+k,'u-body',null])];
+  let fellBereit=false,fellO=false,fellOt=0,fellU=false,fellUv=false,fellUm=false,fellLauf=0;
+  const bild=u=>new Promise((ok,nein)=>{const i=new Image();i.onload=()=>i.decode?i.decode().then(()=>ok(i),()=>ok(i)):ok(i);i.onerror=nein;i.src=u});
+  const ladeFell=async()=>{
+    try{
+      if(!m.getAnimations||!window.CSSAnimation)return;   /* ohne Animations-Abfrage keine Gleichschaltung → lieber ohne Fellwehen */
+      if(!(await ladeUnten()))return;
+      await Promise.all(FELL_O.map(e=>{const i=e.querySelector('img');if(!i.getAttribute('src'))i.src=i.dataset.src;return i.decode()}));
+      const masken={};for(const k of ['o-wl','o-wr','o-body','u-wl','u-wr','u-body'])masken[k]=await bild('assets/fell/maske-'+k+'.webp');
+      const neu=[];
+      for(const [seite,sel,mk,probe] of INNEN){
+        const orig=seite.querySelector(sel);if(!orig)throw 0;
+        await orig.decode();
+        const cv=document.createElement('canvas');cv.width=orig.naturalWidth;cv.height=orig.naturalHeight;
+        const cx2=cv.getContext('2d');if(!cx2)throw 0;
+        cx2.drawImage(orig,0,0);cx2.globalCompositeOperation='destination-in';cx2.drawImage(masken[mk],0,0,cv.width,cv.height);
+        if(probe){   /* Prüfung: Innenpunkt muss deckend sein (sonst bleibt das Original) */
+          let a=255;try{a=cx2.getImageData(probe[0],probe[1],1,1).data[3]}catch(e){if(location.protocol!=='file:')throw e}
+          if(a<200)throw 0;
+        }
+        cv.className=orig.className+' innen';cv.setAttribute('aria-hidden','true');neu.push([orig,cv]);
+      }
+      for(const [orig,cv] of neu){orig.classList.add('ersetzt');orig.after(cv)}
+      fellBereit=true;flaumPruefen();
+    }catch(e){fellBereit=false}   /* ohne Fellwehen: Originalebenen bleiben sichtbar */
+  };
+  if(document.readyState==='complete')setTimeout(ladeFell,900);else addEventListener('load',()=>setTimeout(ladeFell,900));
+  /* Ruhe-Atmen/Flügelschlag (CSS) der eingeblendeten Fell-/Innen-Ebenen phasengleich zum jeweiligen Flügel setzen */
+  function ruheGleich(L){
+    L.forEach(e=>{const q=e.classList.contains('wl')?FL.ol:e.classList.contains('wr')?FL.or:null;if(!q)return;
+      const qa=q.getAnimations().filter(a=>a.animationName);
+      e.getAnimations().forEach(a=>{const g=qa.find(x=>x.animationName===a.animationName);if(g)a.currentTime=g.currentTime})});
+  }
+  function flaumPruefen(){
+    const an=fellBereit&&!still.matches&&!document.hidden&&imBild&&!fliegt;
+    if(an&&!fellO){fellO=true;m.classList.add('fell-o-vor');ruheGleich(FELL_O);clearTimeout(fellOt);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{if(fellO)m.classList.add('fell-o')}));
+      fellOt=setTimeout(()=>{if(fellO){m.classList.add('fell-o-m');ruheGleich([...oben.querySelectorAll('canvas.innen')])}},800)}
+    else if(!an&&fellO){fellO=false;clearTimeout(fellOt);m.classList.remove('fell-o-vor','fell-o','fell-o-m')}
+    if(fliegt&&!fellLauf)fellLauf=requestAnimationFrame(fellUTick);
+  }
+  /* Unterseite: dem Zeitstrahl folgen (auch angehalten/gesprungen) – Fell nur, solange sie mit der Herzseite sitzt */
+  function fellUTick(){
+    fellLauf=0;
+    const ct=!zurueck&&lauf&&anims[0]?anims[0].currentTime||0:-1,an=fellBereit&&!still.matches&&ct>TL+700&&ct<F0+40,mk=an&&ct>TL+1450;
+    if(an&&!fellUv){fellUv=true;m.classList.add('fell-u-vor')}
+    else if(an&&!fellU){fellU=true;m.classList.add('fell-u')}
+    else if(!an&&(fellU||fellUv)){fellU=fellUv=false;m.classList.remove('fell-u-vor','fell-u')}
+    if(mk!==fellUm){fellUm=mk;m.classList.toggle('fell-u-m',mk)}
+    if(fliegt)fellLauf=requestAnimationFrame(fellUTick);else{fellU=fellUv=fellUm=false;m.classList.remove('fell-u-vor','fell-u','fell-u-m')}
+  }
+  /* erster Flug bald nach dem Laden (3–5 s); der erste kleine Flügelschlag entfällt dafür */
+  clearTimeout(t);t=setTimeout(flap,9000);
+  /* … aber erst nach dem Auftakt: dann 2–3 s nach seinem Ende */
+  if(document.documentElement.classList.contains('intro'))addEventListener('auftakt-ende',()=>planFlug(2500,3500),{once:true});else planFlug(3200,4800);
+}
+</script>
+<script>
+/* Titel DIE MOTTE – bewegte Lettern
+   T-Balken flattern wie Flügel, das O atmet und blinzelt, Lettern zittern kurz wie Fühler.
+   Asynchron, selten, in Ruhe fast still; reagiert auf Mauszeigernähe. Reduzierte Bewegung = still. */
+{
+  const svg=document.querySelector('.kopf .titel-svg');
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  if(svg&&svg.animate){
+    const R=(a,b)=>a+Math.random()*(b-a);
+    const bu=[...svg.querySelectorAll('.bu')];
+    const ts=[...svg.querySelectorAll('.t')];
+    const o=svg.querySelector('.o'),oPfad=o&&o.querySelector('path');
+    let sichtbar=true;
+    new IntersectionObserver(e=>{sichtbar=e[0].isIntersecting}).observe(svg);
+    const darf=()=>!still.matches&&!document.hidden&&sichtbar&&!document.documentElement.classList.contains('intro')&&!document.documentElement.classList.contains('dreht');
+
+    /* Flügelschlag der T-Balken: zwei Schläge, der zweite schwächer */
+    const flattern=(t,stark=1)=>{
+      const a=R(3.2,5.2)*stark,l=t.querySelector('.fl.l'),r=t.querySelector('.fl.r');
+      const k=s=>[0,a,a*.12,a*.62,0].map((w,i)=>({transform:`rotate(${(s*w).toFixed(2)}deg)`,
+        offset:[0,.22,.45,.66,1][i]}));
+      const opt={duration:R(820,1050),easing:'cubic-bezier(.45,0,.3,1)'};
+      l.animate(k(1),opt);r.animate(k(-1),opt);
+    };
+    /* Fühlerzittern: kurz, kaum sichtbar */
+    const zittern=(g,stark=1)=>{
+      const f=[0,1,2,3,4,5,6].map(i=>({transform:i%6?`translate(${(R(-.6,.6)*stark).toFixed(2)}%,0) rotate(${((i%2?1:-1)*R(.5,1.1)*stark).toFixed(2)}deg)`:'none'}));
+      g.animate(f,{duration:R(240,320),easing:'linear'});
+    };
+    /* das O atmet (dauernd, sehr flach) und blinzelt gelegentlich */
+    if(oPfad&&!still.matches){
+      oPfad.style.transformBox='fill-box';oPfad.style.transformOrigin='50% 50%';
+      oPfad.animate([{transform:'scale(1,1)'},{transform:'scale(1.012,1.028)'},{transform:'scale(1,1)'}],
+        {duration:5600,iterations:Infinity,easing:'ease-in-out'});
+    }
+    const blinzeln=()=>o&&o.animate([{transform:'scale(1,1)'},{transform:'scale(1.03,.82)',offset:.4},{transform:'scale(1,1)'}],
+      {duration:260,easing:'ease-in-out'});
+
+    /* jede Letter hat ihren eigenen Takt */
+    const plane=(f,a,b)=>{const t=()=>setTimeout(()=>{if(darf())f();t()},R(a,b));t()};
+    ts.forEach((t,i)=>plane(()=>flattern(t),7000+i*1500,17000+i*2500));
+    if(o)plane(blinzeln,8000,19000);
+    bu.filter(g=>!g.classList.contains('o')).forEach(g=>plane(()=>zittern(g),9000,26000));
+
+    /* Begrüßung: nach dem Auftakt einmal die Flügel probieren */
+    const gruss=()=>{if(!darf())return setTimeout(gruss,600);ts.forEach((t,i)=>setTimeout(()=>flattern(t,.8),i*140))};
+    setTimeout(gruss,1400);
+
+    /* Nähe des Mauszeigers: die Motte merkt es */
+    if(matchMedia('(hover: hover)').matches){
+      let ruhe=0;
+      addEventListener('pointermove',e=>{
+        if(!darf()||e.pointerType!=='mouse'||Date.now()<ruhe)return;
+        const b=svg.getBoundingClientRect();
+        const dx=Math.max(b.left-e.clientX,0,e.clientX-b.right),dy=Math.max(b.top-e.clientY,0,e.clientY-b.bottom);
+        if(Math.hypot(dx,dy)>70)return;
+        ruhe=Date.now()+R(2600,4200);
+        ts.forEach((t,i)=>setTimeout(()=>flattern(t,1.15),i*110));
+        let nah=null,best=1e9;
+        bu.forEach(g=>{const r=g.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-e.clientX);if(d<best){best=d;nah=g}});
+        if(nah&&nah!==o)zittern(nah,1.3);else blinzeln();
+      },{passive:true});
+    }
+  }
+}
+</script>
+</body>
+</html>
